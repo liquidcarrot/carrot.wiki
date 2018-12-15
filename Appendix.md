@@ -2,6 +2,7 @@
 
 ## Backpropagation 
 
+* [Step-by-Step Backpropagation Example](https://mattmazur.com/2015/03/17/a-step-by-step-backpropagation-example/)
 * [Backpropogation and Gradient Descent Tutorial](https://www.youtube.com/watch?v=Dws9Zveu9ug)
 * [Backpropagation Explained](https://www.youtube.com/watch?v=FaHHWdsIYQg&vl=en)
 * [Neural Networks Gradient Descent Demystified](https://www.youtube.com/watch?v=5u0jaA3qAGk)
