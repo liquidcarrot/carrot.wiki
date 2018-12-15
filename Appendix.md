@@ -12,3 +12,9 @@
 * [Gradient Descent and Backpropagation](https://www.linkedin.com/pulse/gradient-descent-backpropagation-ken-chen/)
 * [Backpropagation vs Stochastic Gradient Descent](https://stackoverflow.com/questions/37953585/what-is-the-difference-between-sgd-and-back-propagation)
 * [Gradient Descent IS Backpropagation](https://math.stackexchange.com/questions/342643/why-do-we-use-gradient-descent-in-the-backpropagation-algorithm)
+
+## Q Learning
+
+* [Q Learning Explained](https://www.youtube.com/watch?v=aCEvtRtNO-M)
+* [Deep Q Learning - Video Games](https://www.youtube.com/watch?v=79pmNdyxEGo)
+* [What is Q Learning](https://www.youtube.com/watch?v=9m_6q_KECTk)
