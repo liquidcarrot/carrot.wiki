@@ -7,7 +7,41 @@ __Useful Links__
 
 ## Usage
 
-**Properties**
+**`new Neuron()`**
+* `new Neuron()`: Creates a new neuron.
+* `new Neuron({ inputs: [n0, n1], outputs: [n2] })`: Creates a new neuron with `n0` and `n1` as incoming connections, and `n2` as an outgoing connection.
+* `new Neuron(n0)`: Creates a new neuron with the same connections as `n0`
+
+**`.is.input([callback])`**
+* `neuron.is.input()`: Returns `true` if `neuron` has no incoming connections; Invokes _callback(error, isInput)_
+
+**`.is.output([callback])`**
+* `neuron.is.output()`: Returns `true` if `neuron` has no outgoing connections; Invokes _callback(error, isOutput)_
+
+**`.connect(object[, callback])`**
+* `neuron.connect(other_neuron)`: Connects `neuron` to `other_neuron`; Invokes _callback(error, connections)_
+* `neuron.connect(layer)`: Connects `neuron` to every neuron in `layer`; Invokes _callback(error, connections)_
+* `neuron.connect(group)`: Connects `neuron` to every neuron in `group`; Invokes _callback(error, connections)_
+
+**`.inputs([callback])`**
+* `.inputs()`: Returns a list of incoming connections to `neuron`; Invokes _ callback(error, inputs)_
+
+**`.outputs([callback])`**
+* `.outputs()`: Returns a list of outgoing connections from `neuron`; Invokes _callback(error, outputs)_
+
+**`.activate(inputs[,callback])`**
+* `.activate([0, 1, 0, 1])`: Activates `neuron` with the given `inputs`; _`inputs.length` must equal `connections.length`_; Invokes _callback(error, results)_
+
+**`forward([callback])`**
+* `.forward()`: Propagates the last result of `.activate()` to all outgoing connections; Invokes _callback(error, connections)_
+
+**`.learn(feedback[,callback])`**
+* `.learn([1, 0, 1, 0])`: Calculates incoming connection errors; Invokes _callback(error, results)_
+
+**`.backward([callback])`**
+* `.backward()`: Propagates the last results of `.learn()` to all incoming connections; Invokes _callback(error, connections)_
+
+### Properties
 
 <table>
 <thead>
@@ -24,6 +58,12 @@ __Useful Links__
     <td><code>[Connection]</code></td>
     <td><code>[]</code></td>
     <td>All neuron connections</td>
+  </tr>
+  <tr>
+    <td><code>actions</code></td>
+    <td><code>[Number]</code></td>
+    <td><code>[]</code></td>
+    <td>An array of neuron's past outputs</td>
   </tr>
   <tr>
     <td><code>bias</code></td>
@@ -58,22 +98,10 @@ __Useful Links__
       </ul>
     </td>
   </tr>
-  <tr>
-    <td><code></code></td>
-    <td>
-      
-    </td>
-  </tr>
 </tbody>
 </table>
 
-| Key | Description |
-| --- | --- |
-| `connections` | All neuron connections |
-| `bias` | Check out: [The Role of Bias in Neural Networks](https://stackoverflow.com/questions/2480650/role-of-bias-in-neural-networks) |
-| `learning_rate` | Check out: [Overview: What is a "Learning Rate" in a Neural Network](https://www.quora.com/What-is-the-learning-rate-in-neural-networks) |
-
-**Instance Functions**
+### Instance Functions
 
 | Key | Description |
 | --- | --- |
@@ -87,7 +115,7 @@ __Useful Links__
 | `Neuron.prototype.learn()` | Updating function of neuron |
 | `Neuron.prototype.backward()` | Backward propagates results of `Neuron.prototype.activate()` |
 
-**Class Constants**
+### Class Constants
 
 | Key | Description |
 | --- | --- |
@@ -103,37 +131,3 @@ __Useful Links__
 | `Neuron.activation.TANH` |  `tanh` Squash Function Partial Derivative |
 | `Neuron.activation.IDENTITY` |  `identity` Squash Function Partial Derivative |
 | `Neuron.activation.PERCEPTRON` |  `perceptron` Squash Function Partial Derivative |
-
-**`new Neuron()`**
-* `new Neuron()`: Creates a new neuron.
-* `new Neuron({ inputs: [n0, n1], outputs: [n2] })`: Creates a new neuron with `n0` and `n1` as incoming connections, and `n2` as an outgoing connection.
-* `new Neuron(n0)`: Creates a new neuron with the same connections as `n0`
-
-**`.is.input([callback])`**
-* `neuron.is.input()`: Returns `true` if `neuron` has no incoming connections
-
-**`.is.output([callback])`**
-* `neuron.is.output()`: Returns `true` if `neuron` has no outgoing connections
-
-**`.connect(object[, callback])`**
-* `neuron.connect(other_neuron)`: Connects `neuron` to `other_neuron`
-* `neuron.connect(layer)`: Connects `neuron` to every neuron in `layer`
-* `neuron.connect(group)`: Connects `neuron` to every neuron in `group`
-
-**`.inputs([callback])`**
-* `.inputs()`: Returns a list of incoming connections to `neuron`
-
-**`.outputs([callback])`**
-* `.outputs()`: Returns a list of outgoing connections from `neuron`
-
-**`.activate(inputs[,callback])`**
-* `.activate([0, 1, 0, 1])`: Activates `neuron` with the given `inputs`; _`inputs.length` must equal `connections.length`_
-
-**`forward([callback])`**
-* `.forward()`: Propagates the last result of `.activate()` to all outgoing connections
-
-**`.learn(feedback[,callback])`**
-* `.learn([1, 0, 1, 0])`: Calculates incoming connection errors
-
-**`.backward([callback])`**
-* `.backward()`: Propagates the last results of `.learn()` to all incoming connections
