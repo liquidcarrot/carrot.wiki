@@ -2,6 +2,7 @@
 
 __Useful Links__
 
+* ["Simple" Description of Neural Networks](https://www.youtube.com/watch?v=aircAruvnKk&t=66s)
 * [Neural Network Basics](http://www.uta.fi/sis/tie/neuro/index/Neurocomputing2.pdf)
 * [The Role of Bias in Neural Networks](https://stackoverflow.com/questions/2480650/role-of-bias-in-neural-networks)
 
