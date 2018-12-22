@@ -7,6 +7,59 @@ __Useful Links__
 
 ## Usage
 
+### Getting Started
+
+__Creating a Neuron__
+
+```javascript
+let Neuron = require('@liquid-carrot/carrot').Neuron
+
+let n = new Neuron()
+```
+
+__Activating a Neuron__
+
+```javascript
+let Neuron = require('@liquid-carrot/carrot').Neuron
+
+let n = new Neuron()
+
+n.activate(Math.random(), function(error, results) {
+  console.log(results) // 0.4254387327
+})
+```
+
+__Teaching a Neuron__
+
+```javascript
+let Neuron = require('@liquid-carrot/carrot').Neuron
+
+let n = new Neuron()
+
+n.activate(Math.random(), function(error, conclusion) {
+  console.log(results) // 0.4254387327
+  n.learn(0, function(error, fault) {
+    console.log(results) // 0.124511366
+  })
+})
+```
+
+__Connecting two Neurons__
+
+```javascript
+let Neuron = require('@liquid-carrot/carrot').Neuron
+
+let n0 = new Neuron()
+let n1 = new Neuron()
+
+n0.connect(n1, function(error, connection) {
+  console.log(connection)
+})
+```
+
+
+### Reference
+
 **`new Neuron()`**
 * `new Neuron()`: Creates a new neuron.
 * `new Neuron({ inputs: [n0, n1], outputs: [n2] })`: Creates a new neuron with `n0` and `n1` as incoming connections, and `n2` as an outgoing connection.
@@ -40,6 +93,8 @@ __Useful Links__
 
 **`.backward([callback])`**
 * `.backward()`: Propagates the last results of `.learn()` to all incoming connections; Invokes _callback(error, connections)_
+
+## Appendix
 
 ### Properties
 
