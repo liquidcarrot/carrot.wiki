@@ -39,7 +39,7 @@ let n = new Neuron()
 
 n.activate(Math.random(), function(error, conclusion) {
   console.log(results) // 0.4254387327
-  n.learn(0, function(error, fault) {
+  n.propagate(0, function(error, fault) {
     console.log(results) // 0.124511366
   })
 })
@@ -53,7 +53,7 @@ let Neuron = require('@liquid-carrot/carrot').Neuron
 let n0 = new Neuron()
 let n1 = new Neuron()
 
-n0.connect(n1, function(error, connection) {
+n0.project(n1, function(error, connection) {
   console.log(connection)
 })
 ```
@@ -72,30 +72,38 @@ n0.connect(n1, function(error, connection) {
 **`.is.output([callback])`**
 * `neuron.is.output()`: Returns `true` if `neuron` has no outgoing connections; Invokes _callback(error, isOutput)_
 
-**`.connect(object[, callback])`**
-* `neuron.connect(other_neuron)`: Connects `neuron` to `other_neuron`; Invokes _callback(error, connections)_
-* `neuron.connect(layer)`: Connects `neuron` to every neuron in `layer`; Invokes _callback(error, connections)_
-* `neuron.connect(group)`: Connects `neuron` to every neuron in `group`; Invokes _callback(error, connections)_
-
-**`.inputs([callback])`**
-* `.inputs()`: Returns a list of incoming connections to `neuron`; Invokes _ callback(error, inputs)_
-
-**`.outputs([callback])`**
-* `.outputs()`: Returns a list of outgoing connections from `neuron`; Invokes _callback(error, outputs)_
+**`.project(object[, callback])`**
+* `neuron.project(other_neuron)`: Connects `neuron` to `other_neuron`; Invokes _callback(error, connections)_
+* `neuron.project(layer)`: Connects `neuron` to every neuron in `layer`; Invokes _callback(error, connections)_
+* `neuron.project(group)`: Connects `neuron` to every neuron in `group`; Invokes _callback(error, connections)_
 
 **`.activate(inputs[,callback])`**
 * `.activate([0, 1, 0, 1])`: Activates `neuron` with the given `inputs`; _`inputs.length` must equal `connections.length`_; Invokes _callback(error, results)_
 
-**`forward([callback])`**
-* `.forward()`: Propagates the last result of `.activate()` to all outgoing connections; Invokes _callback(error, connections)_
-
-**`.learn(feedback[,callback])`**
-* `.learn([1, 0, 1, 0])`: Calculates incoming connection errors; Invokes _callback(error, results)_
-
-**`.backward([callback])`**
-* `.backward()`: Propagates the last results of `.learn()` to all incoming connections; Invokes _callback(error, connections)_
+**`.propagate(feedback[,callback])`**
+* `.propagate([1, 0, 1, 0])`: Calculates incoming connection errors; Invokes _callback(error, results)_
 
 ## Appendix
+
+### Instance Functions
+
+| Key | Description |
+| --- | --- |
+| `Neuron.prototype.is.input()` | Tests whether neuron has no input connections |
+| `Neuron.prototype.is.output()` | Tests whether neuron has no output connections |
+| `Neuron.prototype.project()` | Connects to another `neuron`, `layer`, or `group` |
+| `Neuron.prototype.activate()` | Activates neuron and forward propagates results |
+| `Neuron.prototype.learn()` | Calculates error, updates weights, and backward propagates error |
+
+### Class Constants
+
+| Key | Description |
+| --- | --- |
+| `Neuron.activations` | An object of typical activation/squash functions |
+| `Neuron.activations.SIGMOID` |  `sigmoid` Squash Function |
+| `Neuron.activations.RELU` |  `ReLU` Squash Function |
+| `Neuron.activations.TANH` |  `tanh` Squash Function |
+| `Neuron.activations.LINEAR` |  `identity` Squash Function |
 
 ### Properties
 
@@ -111,15 +119,21 @@ n0.connect(n1, function(error, connection) {
 <tbody>
   <tr>
     <td><code>connections</code></td>
-    <td><code>[Connection]</code></td>
+    <td><code>Object</code></td>
     <td><code>[]</code></td>
     <td>All neuron connections</td>
   </tr>
   <tr>
-    <td><code>actions</code></td>
-    <td><code>[Number]</code></td>
+    <td><code>connections.incoming</code></td>
+    <td><code>[Connection]</code></td>
     <td><code>[]</code></td>
-    <td>An array of neuron's past outputs</td>
+    <td>All incoming neuron connections</td>
+  </tr>
+  <tr>
+    <td><code>connections.outgoing</code></td>
+    <td><code>[Connection]</code></td>
+    <td><code>[]</code></td>
+    <td>All outgoing neuron connections</td>
   </tr>
   <tr>
     <td><code>bias</code></td>
@@ -132,7 +146,7 @@ n0.connect(n1, function(error, connection) {
     </td>
   </tr>
   <tr>
-    <td><code>learning_rate</code></td>
+    <td><code>rate</code></td>
     <td><code>Number</code></td>
     <td><code>0.3</code></td>
     <td>Check Out:
@@ -144,7 +158,7 @@ n0.connect(n1, function(error, connection) {
   </tr>
   <tr>
     <td><code>activation</code></td>
-    <td><code>"relu"</code>|<code>"sigmoid"</code>|<code>"tanh"</code>|<code>"step"</code>|<code>"linear"</code>|<code>"leaky-relu"</code>|<code>"softmax"</code>|<code>Function</code></td>
+    <td><code>"relu"</code>|<code>"sigmoid"</code>|<code>"tanh"</code>|<code>"linear"</code>|<code>Function</code></td>
     <td><code>"sigmoid"</code></td>
     <td>Check Out:
       <ul>
@@ -156,34 +170,3 @@ n0.connect(n1, function(error, connection) {
   </tr>
 </tbody>
 </table>
-
-### Instance Functions
-
-| Key | Description |
-| --- | --- |
-| `Neuron.prototype.is.input()` | Tests whether neuron has no input connections |
-| `Neuron.prototype.is.output()` | Tests whether neuron has no output connections |
-| `Neuron.prototype.connect()` | Connects to another `neuron`, `layer`, or `group` |
-| `Neuron.prototype.inputs()` | List of incoming connections |
-| `Neuron.prototype.outputs()` | List of outgoing connections |
-| `Neuron.prototype.activate()` | Activation function of neuron |
-| `Neuron.prototype.forward()` | Forward propagates results of `Neuron.prototype.activate()` |
-| `Neuron.prototype.learn()` | Updating function of neuron |
-| `Neuron.prototype.backward()` | Backward propagates results of `Neuron.prototype.activate()` |
-
-### Class Constants
-
-| Key | Description |
-| --- | --- |
-| `Neuron.activation` | An object of typical activation/squash functions |
-| `Neuron.activation.SIGMOID` |  `sigmoid` Squash Function |
-| `Neuron.activation.ReLU` |  `ReLU` Squash Function |
-| `Neuron.activation.TANH` |  `tanh` Squash Function |
-| `Neuron.activation.IDENTITY` |  `identity` Squash Function |
-| `Neuron.activation.PERCEPTRON` |  `perceptron` Squash Function |
-| `Neuron.update` | An object of typical activation/squash function derivatives |
-| `Neuron.activation.SIGMOID` |  `sigmoid` Squash Function Partial Derivative |
-| `Neuron.activation.ReLU` |  `ReLU` Squash Function Partial Derivative |
-| `Neuron.activation.TANH` |  `tanh` Squash Function Partial Derivative |
-| `Neuron.activation.IDENTITY` |  `identity` Squash Function Partial Derivative |
-| `Neuron.activation.PERCEPTRON` |  `perceptron` Squash Function Partial Derivative |
