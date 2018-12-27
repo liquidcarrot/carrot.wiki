@@ -37,11 +37,8 @@ let Neuron = require('@liquid-carrot/carrot').Neuron
 
 let n = new Neuron()
 
-n.activate(Math.random(), function(error, conclusion) {
-  console.log(results) // 0.4254387327
-  n.propagate(0, function(error, fault) {
-    console.log(results) // 0.124511366
-  })
+n.propagate(0, function(error, fault) {
+  console.log(results) // 0.124511366
 })
 ```
 
