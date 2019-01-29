@@ -16,6 +16,7 @@
 
 ## Q Learning
 
+* [Introduction to Reinforcement Learning - OpenAI Cartpole](https://towardsdatascience.com/cartpole-introduction-to-reinforcement-learning-ed0eb5b58288)
 * [Q Learning Explained](https://www.youtube.com/watch?v=aCEvtRtNO-M)
 * [Deep Q Learning - Video Games](https://www.youtube.com/watch?v=79pmNdyxEGo)
 * [What is Q Learning](https://www.youtube.com/watch?v=9m_6q_KECTk)
