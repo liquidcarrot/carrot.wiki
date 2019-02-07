@@ -13,3 +13,4 @@
 * [Your Deep-Learning-Tools-for-Enterprises Startup Will Fail](https://medium.com/thelaunchpad/your-deep-learning-tools-for-enterprises-startup-will-fail-94fb70683834)
 * [How to do Deep Learning on Graphs with Graph Convolutional Networks](https://towardsdatascience.com/how-to-do-deep-learning-on-graphs-with-graph-convolutional-networks-62acf5b143d0)
 * [How Artificial General Intelligence might be created](https://medium.com/shallow-thoughts-about-deep-learning/how-artificial-general-intelligence-might-be-created-1e2476d1516a)
+* [Is Deep Learning Already Hitting its Limitations?](https://towardsdatascience.com/is-deep-learning-already-hitting-its-limitations-c81826082ac3)
