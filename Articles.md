@@ -9,3 +9,4 @@
 * [Building RNNs is Fun with PyTorch and Google Colab](https://medium.com/dair-ai/building-rnns-is-fun-with-pytorch-and-google-colab-3903ea9a3a79)
 * [Artificial Intelligence: Salaries Heading Skyward](https://medium.com/mlmemoirs/artificial-intelligence-salaries-heading-skyward-e41b2a7bba7d)
 * [Physics-guided Neural Networks (PGNNs)](https://towardsdatascience.com/physics-guided-neural-networks-pgnns-8fe9dbad9414)
+* [Don’t Use Dropout in Convolutional Networks](https://towardsdatascience.com/dont-use-dropout-in-convolutional-networks-81486c823c16)
