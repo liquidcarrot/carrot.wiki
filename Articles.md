@@ -15,3 +15,5 @@
 * [How Artificial General Intelligence might be created](https://medium.com/shallow-thoughts-about-deep-learning/how-artificial-general-intelligence-might-be-created-1e2476d1516a)
 * [Is Deep Learning Already Hitting its Limitations?](https://towardsdatascience.com/is-deep-learning-already-hitting-its-limitations-c81826082ac3)
 * [The 50 Best Public Datasets for Machine Learning](https://medium.com/datadriveninvestor/the-50-best-public-datasets-for-machine-learning-d80e9f030279)
+* [Cheaper A.I. for Everyone Is the Promise With Intel and Facebook’s New Chip](https://medium.com/mit-technology-review/cheaper-ai-for-everyone-is-the-promise-with-intel-and-facebooks-new-chip-497c34d591cb)
+* [An LSTM Document Classifier in Javascript](https://medium.com/@kieranmaher13/an-lstm-document-classifier-in-javascript-e596c5ae27eb)
