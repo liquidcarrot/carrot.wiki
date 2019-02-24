@@ -1,5 +1,11 @@
 # Articles
 
+## Curated
+
+* [The BackPropagation Network: Learning by Example](http://staff.itee.uq.edu.au/janetw/cmc/chapters/BackProp/index2.html)
+
+## Other
+
 * [Mind: How to Build a Neural Network (Part One)](https://stevenmiller888.github.io/mind-how-to-build-a-neural-network/)
 * [How would we find a better activation function than ReLU?](https://medium.com/shallow-thoughts-about-deep-learning/how-would-we-find-a-better-activation-function-than-relu-4409df217a5c)
 * [A Simple Neural Network from Scratch with PyTorch and Google Colab](https://medium.com/dair-ai/a-simple-neural-network-from-scratch-with-pytorch-and-google-colab-c7f3830618e0)
