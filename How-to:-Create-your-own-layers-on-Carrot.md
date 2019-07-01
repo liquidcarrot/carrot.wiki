@@ -58,6 +58,8 @@ That's it 😀!
 
 Here's the full example:
 ```
+const Group = carrot.Group; // Or = require('./src/Group')
+
 class AmazingLayer extends Group {
   constructor() {
     super(...arguments);
@@ -66,7 +68,7 @@ class AmazingLayer extends Group {
     this.input_nodes = [];
     this.output_nodes = [];
 
-    
+    const size = 10;
     const input_group = new Group(size);
     const internal_group = new Group(size);
     const output_group = new Group(size);
