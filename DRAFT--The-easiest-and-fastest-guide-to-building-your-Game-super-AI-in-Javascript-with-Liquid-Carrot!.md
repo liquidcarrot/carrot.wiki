@@ -1,3 +1,5 @@
+# SUPER WORK IN PROGRESS
+
 First, make sure you have access to Carrot's API. If you're running your bot in a website, just include this link in the <head> section.
 ```
 <script src="https://liquidcarrot.io/carrot/cdn/0.2.27/carrot.js"></script>
