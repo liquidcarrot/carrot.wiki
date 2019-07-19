@@ -27,11 +27,20 @@ player_bot = Carrot.newBot();
 We want the bot to be working well by the time the player plays against it (or whenever the user has to do anything with the bot). So we want to train the bot beforehand. To do that, we make a simulation in which the bot will learn how it should behave. We are going to use the function
 
 ```
-bot.deploySimulation();
+bot.deploySimulation(startSimulation, endSimulation);
 ```
 
+This function requires telling the bot what function starts the simulation, and what function ends it. Also, the function `startSimulation` receives a function that will be called if the simulation finishes.
 
 ```
+// the simulation requires that both the player bot and the enemy bot are playing
+let number_of_bots_ready = 0;
+function startSimulation(simulationOverCallback) {
+  number_of_bots_ready++;
+  if (number_of_bots_ready < 2) return;
+  
+
+
 bot_simulation_interface = 
 ```
 
