@@ -2,7 +2,7 @@
 # The final bot code
 For those that like looking at an example and just learning from it, here is the full code for the bot (without comments):
 
-<insert final code for the bot (not the simulation)>
+<insert final code for the bot (not the simulation) without the comments, to emphasize length of code>
 
 # The guide
 First, make sure you have access to Carrot's API. If you're running your bot in a website, just include this link in the <head> section.
