@@ -1,6 +1,6 @@
 # SUPER WORK IN PROGRESS
 # The final bot code
-For those that like looking at an example and just learning from it, here is the full code for the bot part:
+For those that like looking at an example and just learning from it, here is the full code for the bot (without comments):
 
 <insert final code for the bot (not the simulation)>
 
