@@ -10,7 +10,7 @@ First, make sure you have access to Carrot's API. If you're running your bot in 
 <script src="https://liquidcarrot.io/carrot/cdn/0.3.0/carrot.js"></script>
 ```
 
-In this example, we are going to make the bot play a very simple game: avoiding the mouse. There are two rules in this game:
+In this example, we are going to make the bot play a very simple game: avoiding the ball. There are two rules in this game:
 1. The user cannot leave the playing area.
 2. The user cannot touch the ball that is following the mouse.
 
@@ -34,12 +34,12 @@ The bots require at least one example input and output for each kind of input an
 The position will be encoded like this: `[x_position, y_position]`. The position coordinates will be between -1 and 1, where 1 and -1 would be the borders of the screen. The direction will be encoded like this `[x_velocity, y_velocity]`. To make the movements realistic, the max velocity per direction will be capped at 5 for the player and 2 for the enemy.
 
 ```
-enemy_input_example = [0.7, 0.2];
-enemy_output_example = [-2, 2]
+enemy_input_example = { player_position: [0.7, 0.2], position: [-0.5, 0.6] };
+enemy_output_example = { velocity: [-2, 2] };
 enemy_example = { input: enemy_input_example, output: enemy_output_example };
 
-player_input_example = [-0.5, 0.6];
-player_output_example = [-4, 3];
+player_input_example = { enemy_position: [-0.5, 0.6], position: [0.7, 0.2] };
+player_output_example = { velocity: [-4, 3] };
 player_example = { input: player_input_example, output: player_output_example };
 
 enemy_bot.addExample(enemy_example);
@@ -89,8 +89,11 @@ function startSimulation(simulationOverCallback) {
     player_bot_simulation_interface.stimulus(0.001); // reward player for staying alive
     
     // now tell each bot the position of the other bot and their position
-    
+    player_bot_simulation_interface.updateState({ enemy_position, position: player_position });
+    enemy_bot_simulation_interface.updateState({ player_position, position: enemy_position });
+
     // now request a decision
+    
     
     // now move according to the decision
 
