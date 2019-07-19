@@ -36,18 +36,18 @@ The position will be encoded like this: `[x_position, y_position]`. The position
 ```
 enemy_input_example = { player_position: [0.7, 0.2], position: [-0.5, 0.6] };
 enemy_output_example = { velocity: [-2, 2] };
-enemy_example = { input: enemy_input_example, output: enemy_output_example };
+enemy_example = { state: enemy_input_example, output: enemy_output_example };
 
 player_input_example = { enemy_position: [-0.5, 0.6], position: [0.7, 0.2] };
 player_output_example = { velocity: [-4, 3] };
-player_example = { input: player_input_example, output: player_output_example };
+player_example = { state: player_input_example, output: player_output_example };
 
 enemy_bot.addExample(enemy_example);
 player_bot.addExample(player_example);
 ```
 
 
-We want the bot to be working well by the time the player plays against it (or whenever the user has to do anything with the bot). So we want to train the bot beforehand. To do that, we make a simulation in which the bot will learn how it should behave. We are going to use the function `bot.deploySimulation(startSimulation, endSimulation)` which returns a bot simulation interface. More on that soon.
+We want the bot to be working well by the time the player plays against it (or whenever the user has to do anything with the bot). So we want to train the bot beforehand. To do that, we make a simulation in which the bot will learn how it should behave. We are going to use the function `bot.deploySimulation(startSimulation, options)` which returns a bot simulation interface. More on that soon.
 
 This function requires telling the bot what function starts the simulation, and what function ends it. Also, the function `startSimulation` receives a function that will be called if the simulation finishes.
 
@@ -62,7 +62,6 @@ function startSimulation(simulationOverCallback) {
   bot_simulation_over_callbacks.push(simulationOverCallback);
   if (number_of_bots_ready < 2) return;
   
-  
   const update = function () {
     player_position = getPlayerPosition();
     enemy_position = getBallPosition();
@@ -75,6 +74,7 @@ function startSimulation(simulationOverCallback) {
       bot_simulation_over_callbacks.forEach(callback => {
         setTimeout(callback, 0);
       });
+      number_of_bots_ready = 0;
       return;
     }
 
@@ -93,20 +93,66 @@ function startSimulation(simulationOverCallback) {
     enemy_bot_simulation_interface.updateState({ player_position, position: enemy_position });
 
     // now request a decision
-    
+    player_velocity = player_bot_simulation_interface.think();
+    enemy_velocity = enemy_bot_simulation_interface.think();
     
     // now move according to the decision
+    player_position = player_position.map((coordinate, index) => coordinate + player_velocity[index]);
+    enemy_position = enemy_position.map((coordinate, index) => coordinate + enemy_velocity[index]);
 
     // now call update again in the future
+    setTimeout(update, 0);
   }
+
+  // finally, start the simulation update chain
+  setTimeout(update, 0);
 }
 ```
-  
+
+Okay, enough code! Here's what's going on.
+
+You tell the bot if its behavior is good or bad by providing it stimuli (plural of stimulus) `bot.stimulus(Number)`. Positive numbers are desired, negative numbers penalize.
+
+For the bot to make a decision it requires an input and a state. One of them can be empty. You get a decision by telling the bot to think `bot.think(input)`. You set the state and update it by using the same function `bot.updateState(state_update)`.
+
+This function updates the passed fields of the state, it does not replace the entire state. So, if the time matters but everything else remained equal, you would call `bot.updateState({ time: new_time })`.
+
+Having an independent input allows for a bunch of features. Among the most important ones is the ability to query. So, for example, you can teach the bot that the reply to `bot.think({ color: True })` is `{ color: 'blue' }`, but the reply to `bot.think({ resources: 0 })` is `{ velocity: 0, turn_light: true }`. Of course, you would be using the state to provide information about what's going on.
+
+You could also forget about the state and exclusively use the input for requesting output. Just add some examples before so the bot knows what to expect. In the current game, this would be done by not using `bot.updateState()`, and passing the state to the think function (also update the examples). It looks like this: `player_bot_simulation_interface.think({ enemy_position, position: player_position })`.
+
+
+Finally, you would start all the action by doing this:
 ```
-bot_simulation_interface = 
+player_bot_simulation_interface = player_bot.deploySimulation(startSimulation);
+enemy_bot_simulation_interface = enemy_bot.deploySimulation(startSimulation);
 ```
 
-Then you need to tell the bot how does the environment look like
+# Deploying to the final game
 
+Once your bots are trained, simply call
+```
+importing_information = enemy_bot.export()
+```
+This will give you a string. Copy the string somewhere and then, in your game (or in the cloud), you can use your bot by calling
+```
+enemy_bot.import(importing_information);
+```
 
+You have to deploy your bot in the final application. You do this by calling
+```
+enemy_bot_interface = enemy_bot.deployReal();
+```
+
+Using `deployReal` instead of `deploySimulation` is important. Internally, the bots behave differently depending on the environment - bots are optimized for real deployment, they also allow different options to be passed via `deployReal(options)`. Bots can also be trained during a real deployment, but that's more advanced (links for more info will be added soon, this also works by using stimuli).
+
+Using the bot in the final app is very similar to the simulation. For example:
+```
+enemy_bot_interface.updateState({ player_position, position });
+ball_velocity = enemy_bot_interface.think();
+```
+
+You can provide options by using `think(undefined, options)`. Obviously, the first parameter can also be an input for the bot. Some options that can be passed include `{ think_time: xxx, allow_exploration: true }`.
+
+That's it for this guide! I hope you had fun and you're ready to build some super AI using Liquid Carrot!
 
