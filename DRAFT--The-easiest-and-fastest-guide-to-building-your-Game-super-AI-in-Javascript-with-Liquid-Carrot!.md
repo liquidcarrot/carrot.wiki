@@ -7,7 +7,7 @@ For those that like looking at an example and just learning from it, here is the
 # The guide
 First, make sure you have access to Carrot's API. If you're running your bot in a website, just include this link in the <head> section.
 ```
-<script src="https://liquidcarrot.io/carrot/cdn/0.2.27/carrot.js"></script>
+<script src="https://liquidcarrot.io/carrot/cdn/0.3.0/carrot.js"></script>
 ```
 
 In this example, we are going to make the bot play a very simple game: avoiding the mouse. There are two rules in this game:
@@ -47,28 +47,54 @@ player_bot.addExample(player_example);
 ```
 
 
-We want the bot to be working well by the time the player plays against it (or whenever the user has to do anything with the bot). So we want to train the bot beforehand. To do that, we make a simulation in which the bot will learn how it should behave. We are going to use the function
-
-```
-bot.deploySimulation(startSimulation, endSimulation);
-```
+We want the bot to be working well by the time the player plays against it (or whenever the user has to do anything with the bot). So we want to train the bot beforehand. To do that, we make a simulation in which the bot will learn how it should behave. We are going to use the function `bot.deploySimulation(startSimulation, endSimulation)` which returns a bot simulation interface. More on that soon.
 
 This function requires telling the bot what function starts the simulation, and what function ends it. Also, the function `startSimulation` receives a function that will be called if the simulation finishes.
 
 This is the simulation function. There are many comments explaining the code. Further explanation is provided afterward.
 ```
 // the simulation requires that both the player bot and the enemy bot are playing
-let number_of_bots_ready = 0;
+number_of_bots_ready = 0;
+bot_simulation_over_callbacks = [];
 function startSimulation(simulationOverCallback) {
   number_of_bots_ready++;
+  if (number_of_bots_ready > 2) throw Error('More than two bots attempted to start the simulation - something is wrong');
+  bot_simulation_over_callbacks.push(simulationOverCallback);
   if (number_of_bots_ready < 2) return;
+  
   
   const update = function () {
     player_position = getPlayerPosition();
     enemy_position = getBallPosition();
-    if (distance(player_position, enemy_position) < 0.04) {
-      player_bot.
+    if (distance(player_position, enemy_position) < 0.04 || playerIsOutOfBounds(player_position)) {
+      // the enemy caught the player
+      player_bot_simulation_interface.stimulus(-10);
+      enemy_bot_simulation_interface.stimulus(10);
+      
+      // tell the bots that the simulation has finished
+      bot_simulation_over_callbacks.forEach(callback => {
+        setTimeout(callback, 0);
+      });
+      return;
+    }
 
+    // We're also going to guide the enemy bot a bit by rewarding it for being close to the player
+    distance_based_stimulus = 0.0001 / distance(player_position, enemy_position);
+    enemy_bot_simulation_interface.stimulus(distance_based_stimulus);
+
+    // we want the enemy bot to act fast, instead of being lazy and 
+    // getting rewarded for being close to the player
+    // so we will penalize based on time alive
+    enemy_bot_simulation_interface.stimulus(-0.001);
+    player_bot_simulation_interface.stimulus(0.001); // reward player for staying alive
+    
+    // now tell each bot the position of the other bot and their position
+    
+    // now request a decision
+    
+    // now move according to the decision
+
+    // now call update again in the future
   }
 }
 ```
