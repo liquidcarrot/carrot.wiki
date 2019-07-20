@@ -127,6 +127,7 @@ this.brain.score += this.scoreModifiers.ateFood
 
 
 That's all folks!
+
 ![](https://media.giphy.com/media/mR3dXKpI6P8CA/giphy.gif)
 
 - [With Love by Liquid Carrot](https://github.com/liquidcarrot/carrot)
