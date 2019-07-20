@@ -1,8 +1,8 @@
-<iframe src="http://liquidcarrot.io/example.snake.AI/"></iframe>
+[Click here for a working example!](liquidcarrot.io/example.snake.AI/)
 
 We're going to build a bot that can play Snake!
 
-In Liquid Carrot
+In Liquid Carrot bots run using 
 
 ```
 const neat = new Neat(6,2,
