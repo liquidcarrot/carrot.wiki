@@ -1,4 +1,4 @@
-[Click here for a working example!](liquidcarrot.io/example.snake.AI/)
+[Click here for a working example!](http://liquidcarrot.io/example.snake.AI/)
 
 We're going to build a bot that can play Snake!
 
