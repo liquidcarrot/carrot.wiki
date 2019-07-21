@@ -2,23 +2,23 @@
 
 We're going to build a bot that can play Snake!
 
-The following guide explains the key components of the AI code that's running the provided snake example.
+This guide explains the key components of the AI code of the snake example.
 
-The Liquid Carrot methods that are used are all imported at the start of the main javascript file:
+The used Liquid Carrot methods are all imported at the start of the main javascript file:
 
 ```
 const {Neat, Network, architect, methods} = carrot;
 ```
 
-We could also have used them by simply calling `carrot.Neat(...)`, for example.
+We could also have used them by calling `carrot.Neat(...)`, for example.
 
-And carrot is imported by adding the following line to your HTML. Make sure that this is executed before any code that uses carrot, of course (e.g. place it at the top of your imports in the header)
+By adding the following line to your HTML you will import Carrot. Execute this line before any code that uses Carrot  (e.g. place it at the top of your imports in the header).
 
 ```
 <script src="https://liquidcarrot.io/carrot/cdn/0.3.0/carrot.js"></script>
 ```
 
-In Liquid Carrot, bots run using a method called Neuroevolution, in particular an algorithm abbreviated Neat (NeuroEvolution of Augmented Topologies). So we start building our bot by initializing a Neat object.
+In Liquid Carrot, bots run using a method called Neuroevolution. In particular, an algorithm abbreviated Neat (NeuroEvolution of Augmented Topologies). So we start building our bot by initializing a Neat object.
 
 ```
 const neat = new Neat(6,2,
@@ -28,9 +28,9 @@ const neat = new Neat(6,2,
  )
 ```
 
-The first two parameters indicate the number of inputs and outputs. So `new Neat(6,2)` indicates that the network we will be evolving has six inputs and two outputs. The third parameter is an options object and it is completely optional. If you open [the working example](http://liquidcarrot.io/example.snake.AI/) (http://liquidcarrot.io/example.snake.AI/), you will notice that there are many games running simultaneously. So we provide the option `population_size: GAMES`, where `GAMES` is the number of games.
+The first two parameters tell Neat the number of inputs and outputs. So `new Neat(6,2)` indicates that the network we will be evolving has six inputs and two outputs. The third parameter is an options object and it is optional. If you open [the working example](http://liquidcarrot.io/example.snake.AI/), you will notice that there are many games running at the same time. So we provide the option `population_size: GAMES`, where `GAMES` is the number of games.
 
-This `neat` object will be passed around the app because we will use it to access our training bots.
+Around the app we will be passing the `neat` object; we use it to access the training bots.
 
 ```
 const runner = new Runner({
@@ -52,7 +52,7 @@ const runner = new Runner({
 
 ```
 
-Remember that we passed the `Neat` object to the `Runner`? Now, inside the runner, we tell each game that the snake will be controlled by one of the brains in the current generation of Neat:
+Remember that we passed the `Neat` object to the `Runner`? Inside of  `Runner` we tell each game which brain of this generation will control the snake.
 
 ```
   startGeneration () {
@@ -68,11 +68,11 @@ Remember that we passed the `Neat` object to the `Runner`? Now, inside the runne
   }
 ```
 
-In Neat, learning is done by generations. In each generation, many attempts at improved "brains" (neural networks) are created. Throughout the execution of the game/simulation, the new brains are tried out. The new brains are ranked according to their score, and then higher ranks are weighted more heavily by Neat when sorting out good brain structures vs bad brain structures.
+Neat trains bots by generations. In each generation Neat creates many "brains" and tries them out in the simulation/game. The new brains get ranked according to their score - the higher the better. Neat uses well ranked brains to create new ones.
 
-In Liquid Carrot's Neat, the brains of each generation are stored in the array `neat.population`. This array will have a length determined by the parameter passed a while ago to Neat, `{ population_size: GAMES, }`.
+In Liquid Carrot's Neat, the brains of each generation get stored in the array `neat.population`. The length of the array equals to the parameter `population_size`. We passed this to Neat at the start of the guide `{ population_size: GAMES, }`. 
 
-Finally, in each game instance we provide the input to the brain, ask for an action to take, and provide it a score. This is done at every game step (i.e. snake tile movement).
+Finally, in each game instance we provide the input to the brain, ask for an action to take, and provide it a score. The game instance does this at every game step (i.e. snake tile movement).
 
 In our case, the six inputs that we decided to give to each brain are: 
 1. Can the snake move forward? (1/0)
@@ -82,7 +82,8 @@ In our case, the six inputs that we decided to give to each brain are:
 5. Is the food to the left?
 6. Is the food to the right?
 
-Note that we could have given it many more inputs; for example, the entire playing field (a 32x32-long array I believe).
+Note that we could have given it many more inputs. For example, the entire playing field (I believe it is a 32x32-long array).
+
 
 ```
     const input = [canMoveForward, canMoveLeft, canMoveRight, isFoodForward, isFoodLeft, isFoodRight]
@@ -101,7 +102,7 @@ Now we ask for its output. Since we want true/false values, we will round the ou
     }
 ```
 
-The idea is that the first value is higher than the second, the snake turns left. If the second is higher, the snake turns right. _Unless_ both are low (so 0) - in that case the snake keeps going forward.
+The idea is that the first value is higher than the second, the snake turns left. If the second is higher, the snake turns right. _Unless_ both are low (so 0) - in that case, the snake keeps going forward.
 
 To set the scores, we have the following lines in different sections of the code:
 
@@ -124,7 +125,6 @@ this.brain.score += isFoodForward ? this.scoreModifiers.movedTowardsFood : this.
 // the snake ate the food
 this.brain.score += this.scoreModifiers.ateFood
 ```
-
 
 That's all folks!
 
