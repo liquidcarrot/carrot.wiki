@@ -20,7 +20,11 @@ By adding the following line to your HTML you will import Carrot. Execute this l
 <script src="https://liquidcarrot.io/carrot/cdn/0.3.0/carrot.js"></script>
 ```
 
-In Liquid Carrot, bots run using a method called Neuroevolution. In particular, an algorithm abbreviated Neat (NeuroEvolution of Augmented Topologies). So we start building our bot by initializing a Neat object.
+In Liquid Carrot, bots run using a method called Neuroevolution. In particular, an algorithm abbreviated Neat (NeuroEvolution of Augmented Topologies). 
+
+
+
+So we start building our bot by initializing a Neat object.
 
 ```
 const neat = new Neat(6,2,
