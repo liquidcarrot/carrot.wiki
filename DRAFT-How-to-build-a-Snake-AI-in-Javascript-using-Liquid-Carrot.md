@@ -1,5 +1,7 @@
 [Click here for a working example!](http://liquidcarrot.io/example.snake.AI/)
 
+![Snake Example](https://raw.githubusercontent.com/zonetti/snake-neural-network/master/demo.gif)
+
 We're going to build a bot that can play Snake!
 
 This guide explains the key components of the AI code of the snake example.
