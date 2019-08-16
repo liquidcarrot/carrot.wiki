@@ -33,15 +33,15 @@ const neat = new Neat(6,2,
  )
 ```
 
-The first two parameters tell Neat the number of inputs and outputs. So `new Neat(6,2)` indicates that the network we will be evolving has six inputs and two outputs. <br/>
-         Input   (0=NO, 1=YES)   
+The first two parameters tell Neat the number of inputs and outputs. So `new Neat(6,2)` indicates that the network we will be evolving has six inputs and two outputs. <br/><br/>
+<strong>Input (0=NO, 1=YES)  </strong> 
 1. Can the snake move forward?           
 2. Can the snake move left?            
 3. Can the snake move right?
 4. Is the food forward?
 5. Is the food to the left?
 6. Is the food to the right? <br/>
-          Output<br/>
+<strong> Output<br/> </strong>
 1. Continue
 2. Turn
 
